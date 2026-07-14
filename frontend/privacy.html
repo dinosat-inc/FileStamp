@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'" />
+  <title>Privacy - FileStamp</title>
+  <meta name="description" content="Privacy notice for FileStamp. Files are hashed in your browser and never uploaded; only the hash and your public wallet address touch the chain." />
+  <meta name="theme-color" content="#fbfbf9" />
+  <meta name="robots" content="index, follow" />
+
+  <link rel="canonical" href="https://filestamp.eth.link/privacy.html" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="favicon.png" sizes="48x48" type="image/png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+
+  <link rel="stylesheet" href="fonts.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="aura" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="./">
+      <img class="logo" src="logo.svg" alt="FileStamp logo" width="36" height="36" />
+      <span class="wordmark">File<span class="accent">Stamp</span></span>
+    </a>
+  </header>
+
+  <main class="legal">
+    <p class="eyebrow">Legal</p>
+    <h1>Privacy</h1>
+    <p class="updated">Last updated 6 July 2026</p>
+
+    <p class="lead">
+      FileStamp is designed to keep your content to yourself. There is no account,
+      no server collecting your data, and no tracking.
+    </p>
+
+    <h2>Your files never leave your browser</h2>
+    <p>
+      When you stamp or check a file, it is hashed locally in your browser with
+      keccak256. The file itself is never uploaded anywhere, only the resulting
+      32-byte hash is. A hash cannot be reversed to reconstruct your file, and on
+      its own it tells no one what the file contains. But a hash is not
+      encryption. It is a fingerprint: anyone who already has the same file can
+      confirm it matches your record, and content that is short or easy to guess
+      could be found by testing candidate files against the hash. If your file is
+      sensitive, keep it private even after stamping.
+    </p>
+
+    <h2>What is public</h2>
+    <p>
+      FileStamp writes to a public blockchain. Stamping is two steps: a commit that
+      publishes only a blinded value telling no one anything about your file, then a
+      reveal. After you reveal, three things are permanently and openly visible:
+    </p>
+    <ul>
+      <li>The <strong>hash</strong> of your file.</li>
+      <li>The <strong>wallet address</strong> that stamped it.</li>
+      <li>The <strong>time</strong> you committed it.</li>
+    </ul>
+    <p>
+      This is on-chain data. It is public by design, cannot be edited or deleted by
+      us or anyone else, and may be copied and indexed by third parties. Only stamp
+      from an address you are comfortable being seen alongside that record.
+    </p>
+
+    <h2>What stays on your device</h2>
+    <ul>
+      <li>The list of files you stamped from this browser (filenames and hashes) is kept only in this browser's local storage. It is never sent to us, and clearing it removes it.</li>
+      <li>If you add an Etherscan API key to load history, it is stored only in this browser and sent only to Etherscan when you request history.</li>
+    </ul>
+
+    <h2>No cookies, analytics, or accounts</h2>
+    <p>
+      This website sets no cookies, runs no analytics, and does not track you. It
+      requires no sign-up and collects no personal information.
+    </p>
+
+    <h2>Third parties</h2>
+    <p>
+      To function, the site talks to services you or your browser bring: your
+      wallet or RPC provider (to read the chain and send transactions) and, if you
+      choose to load history, Etherscan. Those services have their own privacy
+      practices, which are outside our control.
+    </p>
+
+    <a class="backlink" href="./">&larr; Back to FileStamp</a>
+  </main>
+
+  <footer>
+    <div class="foot-brand">
+      <img class="logo-sm" src="logo.svg" alt="" width="22" height="22" />
+      <span>FileStamp</span>
+    </div>
+    <div class="footer-text">
+      <span><span class="foot-label">Contract</span> <a href="https://etherscan.io/address/0x93C4c17E33d4E528B11B46705f5Ce9d4a88E9229" target="_blank" rel="noopener">0x93C4c17E33d4E528B11B46705f5Ce9d4a88E9229</a></span>
+      <span><a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a> &middot; &copy; All rights reserved. Powered by <a href="https://dinosat.com" target="_blank" rel="noopener">Dinosat Inc.</a></span>
+    </div>
+  </footer>
+</body>
+</html>

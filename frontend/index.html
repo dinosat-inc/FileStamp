@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.etherscan.io https://ethereum-rpc.publicnode.com https://eth.drpc.org https://eth-mainnet.public.blastapi.io https://eth-pokt.nodies.app; manifest-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'" />
+  <title>FileStamp: Proof of Creation</title>
+  <meta name="description" content="FileStamp: Ethereum proof of creation. Hash a file, stamp it forever, and prove you held it at a point in time. Only the hash is stored." />
+  <meta name="theme-color" content="#fbfbf9" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="FileStamp" />
+  <meta property="og:url" content="https://filestamp.eth.link/" />
+  <meta property="og:title" content="FileStamp: Proof of Creation" />
+  <meta property="og:description" content="Ethereum proof of creation. Hash a file, stamp it forever, and prove you held it at a point in time. Only the hash is stored." />
+  <meta property="og:image" content="https://filestamp.eth.link/preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="FileStamp: Proof of Creation" />
+  <meta name="twitter:description" content="Ethereum proof of creation. Hash a file, stamp it forever, and prove you held it at a point in time." />
+  <meta name="twitter:image" content="https://filestamp.eth.link/preview.png" />
+
+  <link rel="canonical" href="https://filestamp.eth.link/" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="favicon.png" sizes="48x48" type="image/png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
+
+  <link rel="stylesheet" href="fonts.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="vendor/ethers.umd.min.js"></script>
+</head>
+<body>
+  <div class="aura" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="./">
+      <img class="logo" src="logo.svg" alt="FileStamp logo" width="36" height="36" />
+      <span class="wordmark">File<span class="accent">Stamp</span></span>
+    </a>
+    <div class="wallet">
+      <span id="netDot" class="dot" title="network"></span>
+      <button id="connectBtn" class="btn ghost">Connect Wallet</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="badge"><span class="live" aria-hidden="true"></span> Ethereum mainnet</div>
+      <h1>Prove you made it <span class="grad">first</span>.</h1>
+      <p class="lede">
+        Ethereum proof of creation. Hash a file, stamp it forever, and prove you
+        held it at a point in time. Only the hash is stored, so your content
+        stays private.
+      </p>
+    </section>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="stamp">Stamp</button>
+      <button class="tab" data-tab="check">Check</button>
+      <button class="tab" data-tab="history">History</button>
+    </nav>
+
+    <!-- STAMP -->
+    <section id="stamp" class="panel active">
+      <div class="panel-head">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 22h14" /><path d="M19.27 13.73A2.5 2.5 0 0 0 17.5 13h-11A2.5 2.5 0 0 0 4 15.5V17a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-1.5c0-.66-.26-1.3-.73-1.77Z" /><path d="M14 13V8.5C14 7 15 7 15 5a3 3 0 0 0-6 0c0 2 1 2 1 3.5V13" />
+        </svg>
+        <h2>Stamp a file</h2>
+      </div>
+      <p class="muted">Hashed locally with keccak256. Only the hash goes on-chain; the file never leaves your browser. Stamping takes two transactions a minute apart (a blinded commit, then a reveal) so no one can front-run your hash. Stamp before you publish.</p>
+
+      <div id="stampDrop" class="dropzone">
+        <input type="file" id="stampFile" hidden />
+        <svg class="dz-icon" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="M17 8l-5-5-5 5" /><path d="M12 3v12" />
+        </svg>
+        <p class="dz-title">Drop a file to stamp</p>
+        <p class="dz-sub">or <span class="link">browse</span></p>
+      </div>
+
+      <div id="stampInfo" class="fileinfo hidden"></div>
+
+      <button id="stampBtn" class="btn primary block" disabled>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z" /><path d="M12 6v6l4 2" />
+        </svg>
+        Commit hash · step 1 of 2
+      </button>
+      <div id="stampStatus" class="status"></div>
+
+      <div id="pendingWrap" class="hidden" style="margin-top: 26px">
+        <p class="muted" style="margin-bottom: 12px; font-size: 15px">
+          Your commits are stored in this browser. Reveal from the same wallet once the one-minute wait is up to finalize the stamp.
+        </p>
+        <div id="pendingList"></div>
+      </div>
+    </section>
+
+    <!-- CHECK -->
+    <section id="check" class="panel">
+      <div class="panel-head">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /><path d="m8 11 2 2 4-4" />
+        </svg>
+        <h2>Check a stamp</h2>
+      </div>
+      <p class="muted">Drop the same file, or paste a hash, to see if and when it was stamped. Free, no wallet needed.</p>
+
+      <div id="checkDrop" class="dropzone">
+        <input type="file" id="checkFile" hidden />
+        <svg class="dz-icon" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2Z" /><path d="M14 2v6h6" /><path d="m9 15 2 2 4-4" />
+        </svg>
+        <p class="dz-title">Drop a file to check</p>
+        <p class="dz-sub">or <span class="link">browse</span></p>
+      </div>
+
+      <div class="or">or paste a hash</div>
+      <div class="hashrow">
+        <input type="text" id="checkHash" placeholder="0x… 32-byte hash" spellcheck="false" />
+        <button id="checkBtn" class="btn">Check</button>
+      </div>
+      <div id="checkResult" class="result"></div>
+    </section>
+
+    <!-- HISTORY -->
+    <section id="history" class="panel">
+      <div class="panel-head">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /><path d="M12 7v5l4 2" />
+        </svg>
+        <h2>History</h2>
+      </div>
+      <p class="muted">
+        Every stamp is public on-chain (hash, creator, time). Original files are
+        <strong>not</strong> recoverable from the chain. Filenames below appear
+        only for files stamped from this browser.
+      </p>
+
+      <div class="subhead">
+        <h3>On-chain stamps</h3>
+        <button id="refreshBtn" class="btn small">Refresh</button>
+      </div>
+      <div class="hashrow keyrow">
+        <input type="password" id="esKey" placeholder="Etherscan API key (free, needed to load history)" spellcheck="false" />
+        <button id="esKeySave" class="btn small">Save</button>
+      </div>
+      <p class="muted keyhint">
+        Stored only in this browser. Get a free key at
+        <a href="https://etherscan.io/myapikey" target="_blank" rel="noopener">etherscan.io/myapikey</a>.
+      </p>
+      <div id="onchainList" class="list"></div>
+
+      <div class="subhead">
+        <h3>Your files <span class="muted">(this browser only)</span></h3>
+        <button id="clearLocalBtn" class="btn small ghost">Clear</button>
+      </div>
+      <div id="localList" class="list"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="foot-brand">
+      <img class="logo-sm" src="logo.svg" alt="" width="22" height="22" />
+      <span>FileStamp</span>
+    </div>
+    <div class="footer-text">
+      <span><span class="foot-label">Contract</span> <a id="contractLink" target="_blank" rel="noopener"></a></span>
+      <span><a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a> &middot; &copy; All rights reserved. Powered by <a href="https://dinosat.com" target="_blank" rel="noopener">Dinosat Inc.</a></span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

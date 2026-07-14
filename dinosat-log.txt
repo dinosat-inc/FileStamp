@@ -1,0 +1,95 @@
+DinoSAT / Halmos verification log -- FileStamp (commit-reveal proof of creation)
+Halmos v0.3.3, Z3 SMT solver. Profile: halmos (Shanghai EVM, optimizer off).
+Command: FOUNDRY_PROFILE=halmos halmos --contract <C> --function test_check_ --forge-build-out out-halmos --solver-timeout-assertion 30000
+================================================================================
+
+Running 7 tests for test/dinosat/FileStampCommitmentLemmas.t.sol:FileStampCommitmentLemmasTest
+[PASS] test_check_binds_committer(bytes32,bytes32,address,address) (paths: 4, time: 0.13s, bounds: [])
+[PASS] test_check_binds_hash(bytes32,bytes32,address,bytes32) (paths: 3, time: 0.13s, bounds: [])
+[PASS] test_check_binds_salt(bytes32,address,bytes32,bytes32) (paths: 3, time: 0.13s, bounds: [])
+[PASS] test_check_deterministic(bytes32,address,bytes32) (paths: 2, time: 0.01s, bounds: [])
+[PASS] test_check_joint_injectivity(bytes32,address,bytes32,bytes32,address,bytes32) (paths: 3, time: 0.02s, bounds: [])
+[PASS] test_check_matches_abi_encode(bytes32,address,bytes32) (paths: 2, time: 0.01s, bounds: [])
+[PASS] test_check_positional_sensitivity(bytes32,address,bytes32) (paths: 3, time: 0.12s, bounds: [])
+Symbolic test result: 7 passed; 0 failed; time: 0.57s
+
+Running 5 tests for test/dinosat/FileStampCastSafety.t.sol:FileStampCastSafetyTest
+[PASS] test_check_cast_boundary_values() (paths: 1, time: 0.00s, bounds: [])
+[PASS] test_check_cast_is_mod_2pow96(uint256) (paths: 2, time: 0.00s, bounds: [])
+[PASS] test_check_cast_lossless_in_domain(uint256) (paths: 1, time: 0.00s, bounds: [])
+[PASS] test_check_maturity_predicate_monotone(uint96,uint256) (paths: 6, time: 0.13s, bounds: [])
+[PASS] test_check_maturity_sum_no_overflow(uint96) (paths: 3, time: 0.01s, bounds: [])
+Symbolic test result: 5 passed; 0 failed; time: 0.16s
+
+Running 6 tests for test/dinosat/FileStampCommitSymbolic.t.sol:FileStampCommitSymbolicTest
+[PASS] test_check_commit_alone_does_not_stamp(bytes32,address,bytes32,uint256) (paths: 3, time: 0.03s, bounds: [])
+[PASS] test_check_commit_oblivious_to_stamp_state(bytes32,address,address,bytes32,bytes32,uint256) (paths: 5, time: 0.10s, bounds: [])
+[PASS] test_check_commit_records_time_and_exists(bytes32,address,uint256) (paths: 3, time: 0.02s, bounds: [])
+[PASS] test_check_commit_write_once(bytes32,address,address,uint256,uint256) (paths: 4, time: 0.04s, bounds: [])
+[PASS] test_check_commit_zero_value(address,uint256) (paths: 3, time: 0.03s, bounds: [])
+[PASS] test_check_fresh_commit_is_live(bytes32,address,uint256) (paths: 3, time: 0.02s, bounds: [])
+Symbolic test result: 6 passed; 0 failed; time: 0.26s
+
+Running 7 tests for test/dinosat/FileStampRevealSymbolic.t.sol:FileStampRevealSymbolicTest
+[PASS] test_check_commit_reveal_roundtrip(bytes32,address,bytes32,uint256) (paths: 3, time: 0.05s, bounds: [])
+[PASS] test_check_commitment_never_expires(bytes32,address,bytes32,uint256) (paths: 2, time: 0.04s, bounds: [])
+[PASS] test_check_reveal_does_not_consume_commitment(bytes32,address,bytes32,uint256) (paths: 3, time: 0.04s, bounds: [])
+[PASS] test_check_reveal_records_caller_and_commit_time(bytes32,address,bytes32,uint256,uint256) (paths: 4, time: 0.04s, bounds: [])
+[PASS] test_check_sentinel_never_zero_after_reveal(bytes32,address,bytes32,uint256) (paths: 3, time: 0.05s, bounds: [])
+[PASS] test_check_unstamped_reads_empty_both_accessors(bytes32) (paths: 1, time: 0.01s, bounds: [])
+[PASS] test_check_verify_matches_getter_after_reveal(bytes32,address,bytes32,uint256) (paths: 3, time: 0.05s, bounds: [])
+Symbolic test result: 7 passed; 0 failed; time: 0.30s
+
+Running 4 tests for test/dinosat/FileStampMaturitySymbolic.t.sol:FileStampMaturitySymbolicTest
+[PASS] test_check_premature_reveal_reverts_no_stamp(bytes32,address,bytes32,uint256,uint256) (paths: 4, time: 0.06s, bounds: [])
+[PASS] test_check_reveal_at_exact_boundary_succeeds(bytes32,address,bytes32,uint256) (paths: 3, time: 0.05s, bounds: [])
+[PASS] test_check_reveal_one_second_before_boundary_reverts(bytes32,address,bytes32,uint256) (paths: 5, time: 0.06s, bounds: [])
+[PASS] test_check_same_block_reveal_reverts(bytes32,address,bytes32,uint256) (paths: 4, time: 0.06s, bounds: [])
+Symbolic test result: 4 passed; 0 failed; time: 0.24s
+
+Running 4 tests for test/dinosat/FileStampImmutabilitySymbolic.t.sol:FileStampImmutabilitySymbolicTest
+[PASS] test_check_failed_reveal_preserves_record(bytes32,address,address,bytes32,bytes32,uint256) (paths: 9, time: 0.14s, bounds: [])
+[PASS] test_check_second_reveal_always_reverts(bytes32,address,address,bytes32,bytes32,uint256) (paths: 8, time: 0.12s, bounds: [])
+[PASS] test_check_stamp_permanent_across_sequence(bytes32,bytes32,address,address,bytes32,uint256) (paths: 12, time: 0.18s, bounds: [])
+[PASS] test_check_zero_timestamp_record_still_locks(bytes32,address,address,bytes32,bytes32) (paths: 4, time: 0.12s, bounds: [])
+Symbolic test result: 4 passed; 0 failed; time: 0.58s
+
+Running 4 tests for test/dinosat/FileStampIsolationSymbolic.t.sol:FileStampIsolationSymbolicTest
+[PASS] test_check_commit_isolates_other_commitment(bytes32,bytes32,address,uint256) (paths: 4, time: 0.05s, bounds: [])
+[PASS] test_check_mappings_do_not_alias(bytes32,address,bytes32,uint256) (paths: 4, time: 0.08s, bounds: [])
+[PASS] test_check_reverted_reveal_isolated(bytes32,bytes32,address,address,address,bytes32,bytes32,uint256) (paths: 10, time: 0.20s, bounds: [])
+[PASS] test_check_stamp_isolates_other_hash(bytes32,bytes32,address,address,bytes32,uint256) (paths: 9, time: 0.15s, bounds: [])
+Symbolic test result: 4 passed; 0 failed; time: 0.49s
+
+Running 3 tests for test/dinosat/FileStampFrontrunSymbolic.t.sol:FileStampFrontrunSymbolicTest
+[PASS] test_check_copied_commitment_is_useless(bytes32,bytes32,address,address,uint256) (paths: 7, time: 0.24s, bounds: [])
+[PASS] test_check_fresh_commitment_cannot_beat_matured_reveal(bytes32,bytes32,bytes32,address,address,uint256) (paths: 10, time: 0.14s, bounds: [])
+[PASS] test_check_observer_cannot_frontrun_reveal(bytes32,bytes32,address,address,uint256) (paths: 7, time: 0.19s, bounds: [])
+Symbolic test result: 3 passed; 0 failed; time: 0.59s
+
+Running 11 tests for test/dinosat/FileStampRevertReasonSymbolic.t.sol:FileStampRevertReasonSymbolicTest
+[PASS] test_check_already_stamped_exact_revert(bytes32,address,address,bytes32,bytes32,uint256) (paths: 7, time: 0.12s, bounds: [])
+[PASS] test_check_commit_not_payable(bytes32) (paths: 1, time: 0.00s, bounds: [])
+[PASS] test_check_duplicate_commit_exact_revert(bytes32,address,uint256) (paths: 3, time: 0.03s, bounds: [])
+[PASS] test_check_first_reveal_is_live(bytes32,address,bytes32,uint256) (paths: 3, time: 0.04s, bounds: [])
+[PASS] test_check_min_commit_age_pinned() (paths: 1, time: 0.00s, bounds: [])
+[PASS] test_check_not_mature_exact_revert(bytes32,address,bytes32,uint256,uint256) (paths: 3, time: 0.06s, bounds: [])
+[PASS] test_check_precedence_existence_before_maturity(bytes32,address,bytes32,uint256) (paths: 3, time: 0.02s, bounds: [])
+[PASS] test_check_precedence_existence_before_stamped(bytes32,address,address,bytes32,bytes32,uint256) (paths: 9, time: 0.14s, bounds: [])
+[PASS] test_check_precedence_maturity_before_stamped(bytes32,address,address,bytes32,bytes32,uint256) (paths: 8, time: 0.13s, bounds: [])
+[PASS] test_check_reveal_not_payable(bytes32,bytes32) (paths: 1, time: 0.01s, bounds: [])
+[PASS] test_check_unknown_commitment_exact_revert(bytes32,address,bytes32,uint256) (paths: 3, time: 0.02s, bounds: [])
+Symbolic test result: 11 passed; 0 failed; time: 0.59s
+
+Running 6 tests for test/dinosat/FileStampSurfaceSymbolic.t.sol:FileStampSurfaceSymbolicTest
+[PASS] test_check_bare_eth_transfer_reverts() (paths: 1, time: 0.00s, bounds: [])
+[PASS] test_check_commitmentFor_is_total(bytes32,address,bytes32) (paths: 2, time: 0.01s, bounds: [])
+[PASS] test_check_exists_disambiguates_zero_time_commit(bytes32,address) (paths: 2, time: 0.01s, bounds: [])
+[PASS] test_check_unknown_selector_reverts(bytes4,bytes32) (paths: 3, time: 0.01s, bounds: [])
+[PASS] test_check_unseen_commitment_reads_empty(bytes32) (paths: 1, time: 0.00s, bounds: [])
+[PASS] test_check_verify_is_total(bytes32) (paths: 1, time: 0.00s, bounds: [])
+Symbolic test result: 6 passed; 0 failed; time: 0.06s
+
+================================================================================
+TOTAL: 57 symbolic proofs across 10 contracts, 0 counterexamples. ALL PROVEN.
+Forge fuzz companions (test_fuzz_): 23 wrappers, 100000 runs each, 0 failures.

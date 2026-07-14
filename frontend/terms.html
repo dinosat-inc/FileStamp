@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'" />
+  <title>Terms - FileStamp</title>
+  <meta name="description" content="Terms of use for the FileStamp web interface. The smart contract, not this frontend, is the authoritative system." />
+  <meta name="theme-color" content="#fbfbf9" />
+  <meta name="robots" content="index, follow" />
+
+  <link rel="canonical" href="https://filestamp.eth.link/terms.html" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="favicon.png" sizes="48x48" type="image/png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+
+  <link rel="stylesheet" href="fonts.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="aura" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="./">
+      <img class="logo" src="logo.svg" alt="FileStamp logo" width="36" height="36" />
+      <span class="wordmark">File<span class="accent">Stamp</span></span>
+    </a>
+  </header>
+
+  <main class="legal">
+    <p class="eyebrow">Legal</p>
+    <h1>Terms of use</h1>
+    <p class="updated">Last updated 6 July 2026</p>
+
+    <p class="lead">
+      FileStamp is free, open software. Please read these terms before using it.
+      By using this website or the FileStamp contract you accept them.
+    </p>
+
+    <h2>The contract is what matters, not this website</h2>
+    <p>
+      FileStamp is a smart contract deployed on Ethereum mainnet at
+      <a href="https://etherscan.io/address/0x93C4c17E33d4E528B11B46705f5Ce9d4a88E9229" target="_blank" rel="noopener"><code>0x93C4c17E33d4E528B11B46705f5Ce9d4a88E9229</code></a>. That contract, and
+      its source code, are the actual system. They define exactly what a stamp is
+      and what it means: you commit a blinded hash and later reveal it, the first
+      valid reveal for a hash is recorded with the time you committed, and a
+      recorded hash can never be changed by anyone, including us.
+    </p>
+    <p>
+      This website is just a convenience, one possible interface for reading from
+      and writing to that contract. It holds no special authority. Anyone can
+      interact with the same contract directly, through their own tools, without
+      ever visiting this site, and get identical results. If this website changes,
+      breaks, or disappears entirely, every existing stamp remains exactly as it is
+      on-chain, and the contract keeps working. When in doubt, trust the contract
+      and its code, not this frontend.
+    </p>
+
+    <h2>What a stamp does and does not prove</h2>
+    <p>
+      A stamp is a public record that a particular hash was submitted from a
+      particular address at a particular time. That is all it is.
+    </p>
+    <ul>
+      <li>It does <strong>not</strong> prove who created the underlying content, or that they had the right to.</li>
+      <li>It does <strong>not</strong> establish copyright, ownership, or any legal right on its own.</li>
+      <li>It is <strong>not</strong> legal advice, notarization, or a substitute for formal registration where the law requires one.</li>
+    </ul>
+    <p>
+      How much weight a stamp carries is for you, and ultimately a court or
+      counterparty, to decide. FileStamp only provides the timestamped record.
+    </p>
+
+    <h2>Your responsibilities</h2>
+    <ul>
+      <li>You are responsible for your own wallet, keys, and the gas fees of any transaction you send.</li>
+      <li>Transactions are irreversible. Stamp the hash you intend to stamp, because it cannot be undone or edited afterwards.</li>
+      <li>Stamping takes two transactions from the same wallet: a commit, then a reveal about a minute later. Stamp before you make the content public.</li>
+      <li>Only stamp hashes of content you are entitled to. Do not use FileStamp for anything unlawful.</li>
+    </ul>
+
+    <h2>No warranty</h2>
+    <p>
+      FileStamp is provided "as is", without warranty of any kind. To the fullest
+      extent permitted by law, the authors are not liable for any loss or damage
+      arising from use of this website, the contract, the network it runs on, or
+      any third-party service it relies on (such as your wallet or block
+      explorers). Public blockchains and their fees can change, congest, or fail in
+      ways outside anyone's control.
+    </p>
+
+    <h2>Changes</h2>
+    <p>
+      These terms may be updated over time; the deployed contract will not change.
+      Continued use after an update means you accept the revised terms.
+    </p>
+
+    <a class="backlink" href="./">&larr; Back to FileStamp</a>
+  </main>
+
+  <footer>
+    <div class="foot-brand">
+      <img class="logo-sm" src="logo.svg" alt="" width="22" height="22" />
+      <span>FileStamp</span>
+    </div>
+    <div class="footer-text">
+      <span><span class="foot-label">Contract</span> <a href="https://etherscan.io/address/0x93C4c17E33d4E528B11B46705f5Ce9d4a88E9229" target="_blank" rel="noopener">0x93C4c17E33d4E528B11B46705f5Ce9d4a88E9229</a></span>
+      <span><a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a> &middot; &copy; All rights reserved. Powered by <a href="https://dinosat.com" target="_blank" rel="noopener">Dinosat Inc.</a></span>
+    </div>
+  </footer>
+</body>
+</html>
